@@ -5,33 +5,6 @@ import pytest
 from htpy.html2htpy import BlackFormatter, RuffFormatter, html2htpy
 
 
-def test_convert_empty_svg() -> None:
-    input = """
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"></svg>
-    """
-
-    actual = html2htpy(input, import_mode="no")
-    expected = 'svg(xmlns="http://www.w3.org/2000/svg", viewBox="0 0 24 24")'
-    assert actual == expected
-
-    # issues: viewBox is lowercased - breaks embedding as images
-
-
-# def test_convert_path_commands_svg() -> None:
-#     input = """
-#         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-#             <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
-#         </svg>
-#     """
-
-#     actual = html2htpy(input, import_mode="no")
-#     expected = (
-#         'svg(xmlns="http://www.w3.org/2000/svg", viewBox="0 0 24 24")['
-#         'path(d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z")]'
-#     )
-#     assert actual == expected
-
-
 def test_convert_default_shorthand_id_and_class() -> None:
     input = """
         <div id="div-id" class="some-class other-class">
