@@ -168,7 +168,7 @@ def test_convert_style_tag() -> None:
         <style>body { background-color: #fff; }</style>
     """
     actual = html2htpy(input, import_mode="no")
-    assert actual == """style["body { background-color: #fff; }"]"""
+    assert actual == """style[\"""body { background-color: #fff; }\"""]"""
 
 
 def test_convert_html_doctype() -> None:
