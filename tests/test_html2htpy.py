@@ -353,5 +353,6 @@ def test_convert_pre_element_retains_all_whitespace() -> None:
         '''\
         pre["""hello,   fellow   programmer.
 
-        This   element   retains   newlines   and   whitespace."""]'''
+        This   element   retains   newlines   and   whitespace.
+        """]'''
     )
